@@ -1,16 +1,12 @@
 name: Build APK
 
-# 手动出包：Actions 页面点 Run workflow，跑完在 Artifacts 里下 app-release.apk。
-# 没配 keystore 时 AGP 用 debug 签名（app/android/app/build.gradle.kts 里 keyProps 为空即如此），能直接装。
-
 on:
   workflow_dispatch:
     inputs:
       ref:
-        description: 分支或标签
+        description: branch or tag
         required: false
         default: main
-  # 推这个分支就出包，不必再点一次 Run workflow。
   push:
     branches:
       - companion-assistant-call
@@ -39,15 +35,16 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get --enforce-lockfile
-      # 词条从 parts 合并并重新生成 lib/l10n/gen，补丁里的 gen 会被覆盖成同内容。
       - run: python3 tool/l10n_merge.py
+      - name: Title inset 16 -> 10
+        run: sed -i 's/EdgeInsets\.only(left: _pillPadding)/EdgeInsets.only(left: 10)/' lib/ui/chat/chat_header.dart
+      - run: grep -n "EdgeInsets.only(left: 10)" lib/ui/chat/chat_header.dart
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
           name: dsh-go-apk
           path: app/build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
-      # 同时挂到 Release 上：公开仓库的 Release 不用登录就能下，手机端直接拿包。
       - name: Publish APK to a release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -56,4 +53,4 @@ jobs:
             app/build/app/outputs/flutter-apk/app-release.apk \
             --repo "${GITHUB_REPOSITORY}" \
             --title "dsh-go build ${GITHUB_RUN_NUMBER}" \
-            --notes "companion assistant call (debug-signed)"
+            --notes "debug-signed"

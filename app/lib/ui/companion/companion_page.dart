@@ -17,6 +17,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../companion/companion_residency.dart';
+import '../../companion/companion_assistant_call.dart';
 import '../../companion/companion_adapt.dart';
 import '../../companion/companion_agent.dart';
 import '../../companion/companion_agent_task_ui.dart';
@@ -185,6 +186,7 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
   late final VoiceInputController _voice;
   late final List<_CompanionPageState> _rooms;
   bool _assistantVoicePending = false;
+  bool _assistantCallOpening = false;
   bool _assistantReturnToApp = false;
   String? _assistantPage;
 
@@ -563,6 +565,42 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
   }
 
   void _startAssistantVoice() {
+    if (!mounted ||
+        !_assistantVoicePending ||
+        _phase != _Phase.stage ||
+        WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) {
+      return;
+    }
+    if (_assistantCallOpening) return;
+    unawaited(_startAssistantEntry());
+  }
+
+  /// 助理键把她叫起来之后做什么：设置里选了「直接语音通话」就开一通电话，
+  /// 否则照旧开听写。
+  Future<void> _startAssistantEntry() async {
+    final call = await companionAssistantCallsOnWake();
+    // 读设置这一下的时间里，房间可能已经收起、通话已经开了，或者草稿里有了字。
+    if (!mounted ||
+        !_assistantVoicePending ||
+        _phase != _Phase.stage ||
+        WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) {
+      return;
+    }
+    if (call) {
+      _assistantVoicePending = false;
+      if (_input.text.isNotEmpty || _attachment.preparing) return;
+      _assistantCallOpening = true;
+      try {
+        await _openCall();
+      } finally {
+        _assistantCallOpening = false;
+      }
+      return;
+    }
+    _startAssistantDictation();
+  }
+
+  void _startAssistantDictation() {
     if (!mounted ||
         !_assistantVoicePending ||
         _phase != _Phase.stage ||

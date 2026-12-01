@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../companion/companion_assistant_call.dart';
 import '../../l10n/l10n.dart';
 import '../common/app_sheet.dart';
 import '../common/sheet_title_bar.dart';
@@ -21,6 +24,9 @@ class _AssistantSettingsState extends State<_AssistantSettings> {
   late final AppLifecycleListener _lifecycle;
   late Future<Map<String, bool>?> _status;
 
+  /// 助理键进来是直接打电话还是开听写；null 表示还没读到。
+  bool? _callOnWake;
+
   Future<Map<String, bool>?> _read() => _app.invokeMapMethod<String, bool>('companionAssistantStatus');
 
   @override
@@ -28,6 +34,9 @@ class _AssistantSettingsState extends State<_AssistantSettings> {
     super.initState();
     _status = _read();
     _lifecycle = AppLifecycleListener(onResume: _refresh);
+    unawaited(companionAssistantCallsOnWake().then((value) {
+      if (mounted) setState(() => _callOnWake = value);
+    }));
   }
 
   void _refresh() => setState(() => _status = _read());
@@ -70,6 +79,16 @@ class _AssistantSettingsState extends State<_AssistantSettings> {
                           : l10n.companionAssistantChooseHint,
                       onTap: _openAndroidSettings,
                     ),
+                    if (_callOnWake != null)
+                      SettingsSwitchTile(
+                        title: l10n.companionAssistantCall,
+                        subtitle: l10n.companionAssistantCallHint,
+                        value: _callOnWake == true,
+                        onChanged: (value) async {
+                          await setCompanionAssistantCallsOnWake(value);
+                          if (mounted) setState(() => _callOnWake = value);
+                        },
+                      ),
                     if (status != null)
                       SettingsSwitchTile(
                         title: l10n.companionAssistantSharePage,

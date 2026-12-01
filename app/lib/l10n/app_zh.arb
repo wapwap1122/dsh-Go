@@ -3203,6 +3203,8 @@
   "companionAssistantChooseHint": "在 Android 设置选中 DSH Go 小屋伙伴，再用手机的助理手势或按键唤起。",
   "companionAssistantSelected": "小屋伙伴已设为默认助理。再次打开可切换回其他助理。",
   "companionAssistantSettingsMissing": "找不到助理选择页。请在系统设置搜索「默认数字助理」。",
+  "companionAssistantCall": "唤起后直接语音通话",
+  "companionAssistantCallHint": "按系统助理键叫起她时，直接开一通语音通话：说完停一下就发出去，她的回答边写边读。关闭时只打开小屋并开始听写。",
   "companionAssistantSharePage": "带上唤起时的页面文字",
   "companionAssistantSharePageHint": "仅使用 Android 允许提供的文字，发送本轮问题时交给伙伴模型。你可以在发送前移除。",
   "companionAssistantPageAttached": "已附当前页面文字",

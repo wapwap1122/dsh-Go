@@ -9452,6 +9452,18 @@ abstract class L10n {
   /// **'找不到助理选择页。请在系统设置搜索「默认数字助理」。'**
   String get companionAssistantSettingsMissing;
 
+  /// No description provided for @companionAssistantCall.
+  ///
+  /// In zh, this message translates to:
+  /// **'唤起后直接语音通话'**
+  String get companionAssistantCall;
+
+  /// No description provided for @companionAssistantCallHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'按系统助理键叫起她时，直接开一通语音通话：说完停一下就发出去，她的回答边写边读。关闭时只打开小屋并开始听写。'**
+  String get companionAssistantCallHint;
+
   /// No description provided for @companionAssistantSharePage.
   ///
   /// In zh, this message translates to:

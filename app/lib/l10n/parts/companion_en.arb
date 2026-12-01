@@ -35,6 +35,8 @@
   "companionAssistantChooseHint": "Choose DSH Go Companion in Android Settings, then use your phone's assistant gesture or button.",
   "companionAssistantSelected": "Companion is the default. Open Android Settings here to switch assistants.",
   "companionAssistantSettingsMissing": "The assistant picker is unavailable. Search for the default digital assistant in Android Settings.",
+  "companionAssistantCall": "Start a voice call on wake",
+  "companionAssistantCallHint": "When the system assistant key wakes her, go straight into a voice call: what you say is sent as soon as you stop, and her reply is read as it arrives. Off: her room opens and dictation starts.",
   "companionAssistantSharePage": "Include page text on wake",
   "companionAssistantSharePageHint": "Send text Android makes available to the companion model with this turn. You can remove it before sending.",
   "companionAssistantPageAttached": "Page text attached",

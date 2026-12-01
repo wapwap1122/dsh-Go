@@ -5121,6 +5121,12 @@ class L10nZh extends L10n {
   String get companionAssistantSettingsMissing => '找不到助理选择页。请在系统设置搜索「默认数字助理」。';
 
   @override
+  String get companionAssistantCall => '唤起后直接语音通话';
+
+  @override
+  String get companionAssistantCallHint => '按系统助理键叫起她时，直接开一通语音通话：说完停一下就发出去，她的回答边写边读。关闭时只打开小屋并开始听写。';
+
+  @override
   String get companionAssistantSharePage => '带上唤起时的页面文字';
 
   @override

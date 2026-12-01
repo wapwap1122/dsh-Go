@@ -5469,6 +5469,12 @@ class L10nEn extends L10n {
       'The assistant picker is unavailable. Search for the default digital assistant in Android Settings.';
 
   @override
+  String get companionAssistantCall => 'Start a voice call on wake';
+
+  @override
+  String get companionAssistantCallHint => 'When the system assistant key wakes her, go straight into a voice call: what you say is sent as soon as you stop, and her reply is read as it arrives. Off: her room opens and dictation starts.';
+
+  @override
   String get companionAssistantSharePage => 'Include page text on wake';
 
   @override

@@ -37,8 +37,9 @@ jobs:
       - run: flutter pub get --enforce-lockfile
       - run: python3 tool/l10n_merge.py
       - name: Title inset 16 -> 10
-        run: sed -i 's/EdgeInsets\.only(left: _pillPadding)/EdgeInsets.only(left: 10)/' lib/ui/chat/chat_header.dart
-      - run: grep -n "EdgeInsets.only(left: 10)" lib/ui/chat/chat_header.dart
+        run: |
+          sed -i 's/EdgeInsets\.only(left: _pillPadding)/EdgeInsets.only(left: 10)/' lib/ui/chat/chat_header.dart
+          grep -n 'EdgeInsets.only(left: 10)' lib/ui/chat/chat_header.dart
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
